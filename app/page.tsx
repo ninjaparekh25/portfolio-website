@@ -1,103 +1,304 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import type React from "react"
+
+import dynamic from "next/dynamic"
+import Link from "next/link"
+import { useRef } from "react"
+import { motion, useInView } from "framer-motion"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { Mail, PlayCircle } from "lucide-react"
+import TypingName from "@/components/typing-name"
+const ThreeHero = dynamic(() => import("@/components/three-hero"), { ssr: false })
+import { AIAssistant } from "@/components/ai-assistant"
+
+// Color System (4 total):
+// - Primary: cyan (accent)
+// - Neutrals: near-black bg, gray-300 text-muted, white text
+// - Accent: amber for highlights
+
+function Section({
+  id,
+  title,
+  children,
+  className,
+}: {
+  id: string
+  title: string
+  children: React.ReactNode
+  className?: string
+}) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: "-100px" })
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <section id={id} ref={ref} className={cn("relative mx-auto w-full max-w-5xl px-6 py-20", className)}>
+      <motion.h2
+        initial={{ opacity: 0, y: 16 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6 }}
+        className="mb-6 text-pretty text-2xl font-semibold tracking-tight text-white md:text-3xl"
+      >
+        {title}
+      </motion.h2>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        {children}
+      </motion.div>
+    </section>
+  )
+}
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+export default function Page() {
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#0B0F14] text-white">
+      {/* Hero with Three.js Background */}
+      <section className="relative flex min-h-[80svh] items-center justify-center">
+        <div className="pointer-events-none absolute inset-0">
+          <ThreeHero />
+          {/* subtle vignette for readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F14]/30 via-[#0B0F14]/40 to-[#0B0F14]"></div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        <div className="relative z-10 mx-auto w-full max-w-5xl px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl"
+          >
+            <p className="mb-3 text-sm uppercase tracking-[0.2em] text-cyan-300/80">Portfolio</p>
+            <TypingName
+              names={["Meet Parekh", "0xNinja"]}
+              animate={true}
+              loop={false}
+              className="text-pretty text-4xl font-semibold tracking-tight md:text-6xl"
+            />
+            <p className="mt-3 text-lg text-white/80 md:text-xl">
+              Building on the web and in games — exploring cybersecurity with curiosity.
+            </p>
+            <p className="mt-4 max-w-2xl text-pretty text-white/70">
+              I’m a website developer and game developer currently learning cybersecurity and ethical hacking. I love
+              crafting interactive experiences, performant code, and secure systems.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#projects">
+                <Button className="bg-cyan-500 text-black hover:bg-cyan-400">
+                  <PlayCircle className="mr-2 size-4" />
+                  View Projects
+                </Button>
+              </a>
+              <a href="#contact">
+                <Button variant="outline" className="border-white/10 bg-white/5 text-white hover:bg-white/10">
+                  <Mail className="mr-2 size-4" />
+                  Contact Me
+                </Button>
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <Section id="about" title="About">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+            <h3 className="mb-2 text-lg font-medium">Who I Am</h3>
+            <p className="text-white/70">
+              I’m a multi-disciplinary developer focused on web and game development. I’m also diving deep into
+              cybersecurity and ethical hacking to create resilient, secure experiences from the ground up.
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+            <h3 className="mb-2 text-lg font-medium">What I Value</h3>
+            <ul className="list-disc space-y-1 pl-5 text-white/70">
+              <li>Performance and accessibility as first-class features</li>
+              <li>Security-aware engineering and threat modeling</li>
+              <li>Polished interactions that feel alive</li>
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="skills" title="Skills">
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h3 className="mb-3 text-sm font-semibold text-white/90">Web Development</h3>
+            <div className="flex flex-wrap gap-2">
+              {[
+                "React",
+                "Next.js",
+                "TypeScript",
+                "Node.js",
+                "Tailwind CSS",
+                "Framer Motion",
+                "Three.js",
+                "React Three Fiber",
+                "WebGL",
+                "Git",
+              ].map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h3 className="mb-3 text-sm font-semibold text-white/90">Game Development</h3>
+            <div className="flex flex-wrap gap-2">
+              {["C#", "Unity (Basics)", "Unreal (Basics)"].map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h3 className="mb-3 text-sm font-semibold text-white/90">Cybersecurity & Learning</h3>
+            <div className="flex flex-wrap gap-2">
+              {["Bash Scripting", "Networking", "Linux", "Cybersecurity (Learning)", "Ethical Hacking (Learning)"].map(
+                (s) => (
+                  <span
+                    key={s}
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80"
+                  >
+                    {s}
+                  </span>
+                ),
+              )}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h3 className="mb-3 text-sm font-semibold text-white/90">Backend</h3>
+            <div className="flex flex-wrap gap-2">
+              {["Node.js", "Golang", "Python", "Express.js"].map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h3 className="mb-3 text-sm font-semibold text-white/90">Other Programming Languages</h3>
+            <div className="flex flex-wrap gap-2">
+              {["Perl", "Ruby", "Rust"].map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="projects" title="Projects">
+        <div className="grid gap-6 md:grid-cols-2">
+          {[
+            {
+              title: "Gracer — Website Design",
+              desc: "Elegant, responsive website design with modern UI and smooth motion.",
+              href: "https://v0-gracer-website-design.vercel.app/",
+            },
+            {
+              title: "Streamify",
+              desc: "Streaming app interface; authentication and flows (login page).",
+              href: "https://streamify-rl5b.onrender.com/login",
+            },
+          ].map((p, i) => (
+            <motion.article
+              key={p.title}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/5 p-5"
+            >
+              <h3 className="text-lg font-medium">{p.title}</h3>
+              <p className="mt-2 text-white/70">{p.desc}</p>
+              <div className="mt-4">
+                <Link
+                  href={p.href}
+                  target="_blank"
+                  className="inline-flex items-center text-cyan-300 hover:text-cyan-200"
+                >
+                  Visit →
+                </Link>
+              </div>
+              <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 to-amber-400/10" />
+                <div className="absolute -inset-24 animate-pulse rounded-full bg-cyan-400/5 blur-3xl" />
+              </div>
+            </motion.article>
+          ))}
+        </div>
+        <div className="mt-6">
+          <Link href="https://github.com/ninjaparekh25" target="_blank" className="text-cyan-300 hover:text-cyan-200">
+            See more on GitHub →
+          </Link>
+        </div>
+      </Section>
+
+      <Section id="contact" title="Contact">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <p className="text-white/70">Want to collaborate or have an opportunity in mind? Let’s talk.</p>
+          <div className="flex items-center gap-3">
+            <Link
+              href="mailto:meetgparekh123@gmail.com"
+              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10"
+            >
+              Email Me
+            </Link>
+            <Link
+              href="tel:+919607340152"
+              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10"
+            >
+              +91 96073 40152
+            </Link>
+            <Link
+              href="https://www.linkedin.com/in/mgp25/"
+              target="_blank"
+              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10"
+            >
+              Connect on LinkedIn
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      <footer className="border-t border-white/10 py-10">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 text-sm text-white/50">
+          <span>© {new Date().getFullYear()} ninjaparekh</span>
+          <div className="flex items-center gap-4">
+            <Link href="https://github.com/ninjaparekh25" target="_blank" className="hover:text-white">
+              GitHub
+            </Link>
+            <Link href="https://www.linkedin.com/in/mgp25/" target="_blank" className="hover:text-white">
+              LinkedIn
+            </Link>
+          </div>
+        </div>
       </footer>
-    </div>
-  );
+
+      {/* Floating AI Assistant */}
+      <AIAssistant />
+    </main>
+  )
 }
